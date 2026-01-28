@@ -1,0 +1,238 @@
+﻿<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Welcome file</title>
+  <link rel="stylesheet" href="https://stackedit.io/style.css" />
+</head>
+
+<body class="stackedit">
+  <div class="stackedit__left">
+    <div class="stackedit__toc">
+      
+<ul>
+<li><a href="#pd-01-–-desajuste-entre-datos-abiertos-placsp-y-memoria-de-contratación-del-minisdef">PD-01 – Desajuste entre datos abiertos (PLACSP) y Memoria de Contratación del MINISDEF</a>
+<ul>
+<li><a href="#descripción-del-problema">1. Descripción del problema</a></li>
+<li><a href="#diferencia-en-la-fuente-de-datos">2. Diferencia en la fuente de datos</a></li>
+<li><a href="#diferencias-en-los-criterios-de-inclusión-y-exclusión">3. Diferencias en los criterios de inclusión y exclusión</a></li>
+<li><a href="#diferente-significado-del-“órgano-de-contratación”">4. Diferente significado del “órgano de contratación”</a></li>
+<li><a href="#diferente-unidad-de-cómputo-expediente-vs-anuncio">5. Diferente unidad de cómputo: expediente vs anuncio</a></li>
+<li><a href="#impacto-de-los-contratos-menores">6. Impacto de los contratos menores</a></li>
+<li><a href="#diferencia-entre-importe-adjudicado-y-anualidades">7. Diferencia entre importe adjudicado y anualidades</a></li>
+<li><a href="#conclusión">8. Conclusión</a></li>
+</ul>
+</li>
+</ul>
+
+    </div>
+  </div>
+  <div class="stackedit__right">
+    <div class="stackedit__html">
+      <h1 id="pd-01-–-desajuste-entre-datos-abiertos-placsp-y-memoria-de-contratación-del-minisdef">PD-01 – Desajuste entre datos abiertos (PLACSP) y Memoria de Contratación del MINISDEF</h1>
+<h2 id="descripción-del-problema">1. Descripción del problema</h2>
+<p>Durante el análisis comparativo entre los <strong>datos abiertos descargados desde la Plataforma de Contratación del Sector Público (PLACSP)</strong> y las cifras publicadas en la <strong>Memoria de Contratación del Ministerio de Defensa (MINISDEF)</strong>, se han detectado <strong>desajustes significativos</strong> tanto en el número de expedientes como en los importes adjudicados.</p>
+<p>Este documento expone las <strong>causas estructurales</strong> que explican dichas diferencias y justifica por qué no es posible esperar una coincidencia exacta entre ambas fuentes.</p>
+<hr>
+<h2 id="diferencia-en-la-fuente-de-datos">2. Diferencia en la fuente de datos</h2>
+<p>La causa principal del desajuste es que <strong>no se está utilizando la misma base de datos de origen</strong>.</p>
+<ul>
+<li>
+<p>Los <strong>datos abiertos</strong> proceden de la <strong>Plataforma de Contratación del Sector Público (PLACSP)</strong>.</p>
+</li>
+<li>
+<p>La <strong>Memoria del MINISDEF</strong> no utiliza PLACSP, sino el <strong>Sistema Informático de Dirección y Administración Económica (SIDAE)</strong>, que es un sistema interno.</p>
+</li>
+</ul>
+<p>La propia Memoria lo indica explícitamente:</p>
+<blockquote>
+<p>“Los datos de origen han sido obtenidos de los registros grabados en la base de datos del Sistema Informático de Dirección y Administración Económica (SIDAE) del Ministerio de Defensa”.</p>
+</blockquote>
+<p><strong>Conclusión:</strong> se están comparando <strong>bases de datos distintas</strong>, con finalidades y coberturas diferentes, aunque ambas se refieran a contratación pública.</p>
+<hr>
+<h2 id="diferencias-en-los-criterios-de-inclusión-y-exclusión">3. Diferencias en los criterios de inclusión y exclusión</h2>
+<p>La Memoria aplica <strong>criterios de filtrado y cálculo mucho más restrictivos</strong> que los datos abiertos.</p>
+<p>En particular, <strong>no se incluyen</strong> en la Memoria:</p>
+<ul>
+<li>
+<p>Contratos desiertos</p>
+</li>
+<li>
+<p>Renuncias y desistimientos</p>
+</li>
+<li>
+<p>Contratación centralizada estatal (DGRCC – Ministerio de Hacienda)</p>
+</li>
+<li>
+<p>Contribuciones a organismos internacionales</p>
+</li>
+<li>
+<p>Importes de acuerdos marco (solo se computan contratos basados)</p>
+</li>
+<li>
+<p>Importes de sistemas dinámicos de adquisición (solo contratos específicos)</p>
+</li>
+<li>
+<p>Duplicidades entre lotes y expedientes marco</p>
+</li>
+</ul>
+<p>Estos criterios se detallan en el apartado <em>2.1 Criterios de cálculo</em> de la Memoria.</p>
+<p>En los datos abiertos de PLACSP, estos elementos <strong>aparecen mezclados</strong>, salvo que se apliquen filtros manuales y específicos, lo que introduce una diferencia estructural desde el inicio.</p>
+<hr>
+<h2 id="diferente-significado-del-“órgano-de-contratación”">4. Diferente significado del “órgano de contratación”</h2>
+<p>El concepto de <strong>órgano de contratación</strong> no es homogéneo entre ambas fuentes.</p>
+<p>En la Memoria:</p>
+<ul>
+<li>
+<p>Se consideran <strong>52 órganos de contratación y 3 juntas</strong>.</p>
+</li>
+<li>
+<p>Los órganos se <strong>agrupan internamente</strong> (Órgano Central, Ejércitos, Armada, etc.).</p>
+</li>
+<li>
+<p>Se utilizan <strong>denominaciones internas normalizadas</strong>.</p>
+</li>
+</ul>
+<p>En PLACSP:</p>
+<ul>
+<li>
+<p>El campo <code>Órgano de contratación</code> es de <strong>texto libre</strong>.</p>
+</li>
+<li>
+<p>Puede variar entre expedientes por:</p>
+<ul>
+<li>
+<p>abreviaturas</p>
+</li>
+<li>
+<p>uso de mayúsculas/minúsculas</p>
+</li>
+<li>
+<p>cambios históricos</p>
+</li>
+<li>
+<p>denominaciones funcionales (“Jefe de…”, “Director de…”, “Subdirector de…”)</p>
+</li>
+</ul>
+</li>
+</ul>
+<p>Un mismo órgano puede aparecer reflejado mediante <strong>múltiples cadenas de texto distintas</strong>, lo que dificulta una agregación directa y provoca pérdidas o mezclas de expedientes si se filtra únicamente por denominaciones literales.</p>
+<hr>
+<h2 id="diferente-unidad-de-cómputo-expediente-vs-anuncio">5. Diferente unidad de cómputo: expediente vs anuncio</h2>
+<p>La Memoria trabaja exclusivamente con <strong>expedientes adjudicados</strong>, considerando como criterio fundamental la <strong>fecha de adjudicación</strong> dentro del ejercicio analizado.</p>
+<p>En PLACSP, en cambio, pueden coexistir:</p>
+<ul>
+<li>
+<p>anuncios de licitación</p>
+</li>
+<li>
+<p>adjudicaciones provisionales</p>
+</li>
+<li>
+<p>adjudicaciones definitivas</p>
+</li>
+<li>
+<p>modificaciones</p>
+</li>
+<li>
+<p>rectificaciones</p>
+</li>
+</ul>
+<p>La Memoria indica expresamente:</p>
+<blockquote>
+<p>“Se han incluido los expedientes que tienen fecha de adjudicación correspondiente al ejercicio 2024”.</p>
+</blockquote>
+<p>Si en los datos abiertos no se filtran <strong>únicamente las adjudicaciones definitivas</strong>, los totales resultantes no son comparables.</p>
+<hr>
+<h2 id="impacto-de-los-contratos-menores">6. Impacto de los contratos menores</h2>
+<p>Los <strong>contratos menores</strong> constituyen un factor especialmente distorsionador.</p>
+<p>Según la Memoria:</p>
+<ul>
+<li>
+<p>Aproximadamente el <strong>64 % de los contratos</strong> son menores.</p>
+</li>
+<li>
+<p>Sin embargo, representan solo el <strong>2,1 % del importe total adjudicado</strong>.</p>
+</li>
+</ul>
+<p>Por este motivo:</p>
+<ul>
+<li>
+<p>algunas tablas los excluyen,</p>
+</li>
+<li>
+<p>otras los tratan de forma separada.</p>
+</li>
+</ul>
+<p>En los datos abiertos, si no se separan explícitamente:</p>
+<ul>
+<li>
+<p>se altera significativamente el número de expedientes,</p>
+</li>
+<li>
+<p>se rompen las comparativas entre órganos de contratación.</p>
+</li>
+</ul>
+<hr>
+<h2 id="diferencia-entre-importe-adjudicado-y-anualidades">7. Diferencia entre importe adjudicado y anualidades</h2>
+<p>La Memoria distingue claramente entre:</p>
+<ul>
+<li>
+<p>importe total adjudicado,</p>
+</li>
+<li>
+<p>importe imputado al ejercicio 2024,</p>
+</li>
+<li>
+<p>importe correspondiente a anualidades futuras.</p>
+</li>
+</ul>
+<p>En los datos abiertos, normalmente solo se dispone de <strong>un único importe</strong>, sin desglose por anualidades.</p>
+<p>Ejemplo recogido en la Memoria:</p>
+<ul>
+<li>
+<p>Importe total adjudicado: 7.468 M€</p>
+</li>
+<li>
+<p>Anualidad 2024: 3.688 M€</p>
+</li>
+<li>
+<p>Anualidades futuras: 3.781 M€</p>
+</li>
+</ul>
+<p>Comparar importes sin tener en cuenta esta distinción conduce necesariamente a discrepancias.</p>
+<hr>
+<h2 id="conclusión">8. Conclusión</h2>
+<p>Los desajustes observados entre los datos abiertos de PLACSP y la Memoria de Contratación del MINISDEF:</p>
+<ul>
+<li>
+<p><strong>no son errores de los datos</strong>,</p>
+</li>
+<li>
+<p><strong>no son fallos metodológicos del análisis</strong>,</p>
+</li>
+<li>
+<p>y <strong>no pueden eliminarse completamente</strong>.</p>
+</li>
+</ul>
+<p>Son el resultado de:</p>
+<ul>
+<li>
+<p>bases de datos distintas,</p>
+</li>
+<li>
+<p>criterios de cálculo diferentes,</p>
+</li>
+<li>
+<p>y finalidades funcionales no equivalentes.</p>
+</li>
+</ul>
+<p>Por tanto, cualquier comparación debe entenderse como una <strong>contrastación metodológica y relativa</strong>, no como una replicación exacta de las cifras oficiales.</p>
+
+    </div>
+  </div>
+</body>
+
+</html>

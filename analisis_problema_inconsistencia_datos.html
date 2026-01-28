@@ -1,0 +1,174 @@
+﻿<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Welcome file</title>
+  <link rel="stylesheet" href="https://stackedit.io/style.css" />
+</head>
+
+<body class="stackedit">
+  <div class="stackedit__left">
+    <div class="stackedit__toc">
+      
+<ul>
+<li><a href="#análisis-del-desajuste-en-el-número-de-expedientes-entre-la-memoria-oficial-y-los-datos-abiertos-placsp">Análisis del desajuste en el número de expedientes entre la Memoria oficial y los datos abiertos (PLACSP)</a>
+<ul>
+<li><a href="#planteamiento-del-problema">1. Planteamiento del problema</a></li>
+<li><a href="#diferencia-estructural-entre-las-fuentes-de-datos">2. Diferencia estructural entre las fuentes de datos</a></li>
+<li><a href="#principales-causas-del-menor-número-de-expedientes-en-placsp">3. Principales causas del menor número de expedientes en PLACSP</a></li>
+<li><a href="#efecto-de-aplicar-filtros-adicionales">4. Efecto de aplicar filtros adicionales</a></li>
+<li><a href="#carácter-no-solventable-del-desajuste">5. Carácter no solventable del desajuste</a></li>
+<li><a href="#implicaciones-metodológicas">6. Implicaciones metodológicas</a></li>
+<li><a href="#conclusión">7. Conclusión</a></li>
+</ul>
+</li>
+</ul>
+
+    </div>
+  </div>
+  <div class="stackedit__right">
+    <div class="stackedit__html">
+      <h1 id="análisis-del-desajuste-en-el-número-de-expedientes-entre-la-memoria-oficial-y-los-datos-abiertos-placsp">Análisis del desajuste en el número de expedientes entre la Memoria oficial y los datos abiertos (PLACSP)</h1>
+<h2 id="planteamiento-del-problema">1. Planteamiento del problema</h2>
+<p>En la <em>Memoria de Contratación del Ministerio de Defensa 2024</em> se indica que los <strong>15 órganos de contratación con mayor volumen</strong> concentran aproximadamente <strong>9.255 expedientes</strong> adjudicados.</p>
+<p>Sin embargo, al realizar una extracción directa desde la base de datos de <strong>datos abiertos de la PLACSP</strong>, sin aplicar filtros adicionales, el número de expedientes asociados a esos mismos órganos se sitúa en torno a <strong>5.000 expedientes</strong>, lo que supone una diferencia inicial significativa.</p>
+<p>Este desajuste plantea la duda de si existe un error metodológico de partida que invalide el análisis comparativo.</p>
+<hr>
+<h2 id="diferencia-estructural-entre-las-fuentes-de-datos">2. Diferencia estructural entre las fuentes de datos</h2>
+<p>La discrepancia observada <strong>no constituye un error técnico</strong>, sino una <strong>diferencia estructural derivada del uso de bases de datos distintas</strong>, con finalidades y coberturas diferentes.</p>
+<ul>
+<li>
+<p>La <strong>Memoria oficial</strong> se elabora a partir del sistema interno <strong>SIDAE</strong>, que recoge la totalidad de la actividad contractual del Ministerio de Defensa.</p>
+</li>
+<li>
+<p>Los <strong>datos abiertos</strong> proceden de la <strong>PLACSP</strong>, cuyo objetivo es la publicidad legal de determinados procedimientos, no la replicación completa de los sistemas económico-administrativos internos.</p>
+</li>
+</ul>
+<p>En consecuencia, <strong>no existe una correspondencia 1:1 entre “expediente SIDAE” y “expediente visible en PLACSP”</strong>.</p>
+<hr>
+<h2 id="principales-causas-del-menor-número-de-expedientes-en-placsp">3. Principales causas del menor número de expedientes en PLACSP</h2>
+<h3 id="expedientes-no-publicados-o-publicados-de-forma-parcial">3.1. Expedientes no publicados o publicados de forma parcial</h3>
+<p>Una parte relevante de los expedientes contabilizados en SIDAE:</p>
+<ul>
+<li>
+<p>corresponden a contratación internacional,</p>
+</li>
+<li>
+<p>están excluidos de la LCSP,</p>
+</li>
+<li>
+<p>se rigen por normativa específica de defensa,</p>
+</li>
+<li>
+<p>o no generan una licitación estándar en PLACSP.</p>
+</li>
+</ul>
+<p>Estos expedientes <strong>sí se incluyen en la Memoria</strong>, pero <strong>no aparecen necesariamente</strong> en los datos abiertos.</p>
+<hr>
+<h3 id="diferente-definición-de-“expediente”">3.2. Diferente definición de “expediente”</h3>
+<p>En la Memoria:</p>
+<ul>
+<li>cada <strong>lote</strong>, <strong>contrato basado</strong> o <strong>contrato específico</strong> se computa como expediente independiente.</li>
+</ul>
+<p>En PLACSP:</p>
+<ul>
+<li>
+<p>un mismo expediente puede aparecer como una única entrada agregada,</p>
+</li>
+<li>
+<p>o bien no reflejar internamente todos los contratos derivados.</p>
+</li>
+</ul>
+<p>Esto provoca que un único registro en PLACSP pueda corresponder a <strong>varios expedientes SIDAE</strong>, reduciendo artificialmente el recuento cuando se trabaja solo con datos abiertos.</p>
+<hr>
+<h3 id="tratamiento-desigual-de-los-contratos-menores">3.3. Tratamiento desigual de los contratos menores</h3>
+<p>La propia Memoria reconoce que los <strong>contratos menores</strong> no tienen un tratamiento homogéneo entre los distintos ámbitos del Ministerio.</p>
+<p>Como consecuencia:</p>
+<ul>
+<li>
+<p>no todos los contratos menores se publican en PLACSP con el mismo nivel de detalle,</p>
+</li>
+<li>
+<p>algunos aparecen agregados,</p>
+</li>
+<li>
+<p>otros no aparecen como expedientes individualizados.</p>
+</li>
+</ul>
+<p>Dado que los órganos con mayor volumen concentran un número elevado de contratos menores, esta diferencia impacta especialmente en el <strong>número total de expedientes</strong>.</p>
+<hr>
+<h2 id="efecto-de-aplicar-filtros-adicionales">4. Efecto de aplicar filtros adicionales</h2>
+<p>Es correcto afirmar que, si se aplican filtros metodológicamente adecuados en PLACSP (por ejemplo, <strong>solo adjudicaciones definitivas</strong>), el número de expedientes resultante será <strong>aún menor</strong>.</p>
+<p>No obstante:</p>
+<ul>
+<li>
+<p>esto <strong>no empeora el análisis</strong>, sino que lo <strong>mejora desde el punto de vista metodológico</strong>,</p>
+</li>
+<li>
+<p>ya que la Memoria oficial también se basa exclusivamente en <strong>expedientes adjudicados</strong>.</p>
+</li>
+</ul>
+<p>Por tanto, mantener expedientes no adjudicados únicamente para aumentar el número total <strong>no mejora la comparabilidad</strong>, aunque reduzca la diferencia numérica.</p>
+<hr>
+<h2 id="carácter-no-solventable-del-desajuste">5. Carácter no solventable del desajuste</h2>
+<p>La diferencia entre:</p>
+<ul>
+<li>
+<p>~9.000 expedientes (SIDAE / Memoria)</p>
+</li>
+<li>
+<p>~5.000 expedientes (PLACSP, sin filtrar)</p>
+</li>
+</ul>
+<p>debe considerarse <strong>no solventable al 100 %</strong> utilizando únicamente datos abiertos.</p>
+<p>Se trata de una <strong>limitación estructural de la fuente</strong>, no de un fallo del análisis ni de un error en la explotación de los datos.</p>
+<hr>
+<h2 id="implicaciones-metodológicas">6. Implicaciones metodológicas</h2>
+<p>Como consecuencia de lo anterior:</p>
+<ul>
+<li>
+<p>El <strong>número absoluto de expedientes</strong> no es una métrica replicable desde PLACSP.</p>
+</li>
+<li>
+<p>La comparación debe centrarse en:</p>
+<ul>
+<li>
+<p>distribuciones relativas,</p>
+</li>
+<li>
+<p>ranking de órganos,</p>
+</li>
+<li>
+<p>concentración del importe adjudicado,</p>
+</li>
+<li>
+<p>coincidencia de los contratos de mayor impacto económico.</p>
+</li>
+</ul>
+</li>
+</ul>
+<p>Estas dimensiones <strong>sí permiten una contrastación válida y defendible</strong> entre ambas fuentes.</p>
+<hr>
+<h2 id="conclusión">7. Conclusión</h2>
+<p>El menor número de expedientes identificados en la PLACSP, incluso sin aplicar filtros adicionales, es coherente con la distinta cobertura funcional de las bases de datos utilizadas.</p>
+<p>Este desajuste:</p>
+<ul>
+<li>
+<p>no puede eliminarse completamente,</p>
+</li>
+<li>
+<p>no invalida el análisis,</p>
+</li>
+<li>
+<p>y debe documentarse explícitamente como una <strong>limitación inherente al uso de datos abiertos</strong> frente a sistemas internos de gestión.</p>
+</li>
+</ul>
+<p>La comparación en términos de <strong>tendencias, proporciones e impacto económico</strong> sigue siendo metodológicamente correcta y plenamente justificable.</p>
+
+    </div>
+  </div>
+</body>
+
+</html>
